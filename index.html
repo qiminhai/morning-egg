@@ -124,6 +124,25 @@
   .flow{display:grid;gap:8px}.flow div{background:#0E1014;border:1px solid #23262F;border-radius:12px;padding:12px;font-size:15px}.flow b{color:#FACC15}
   .warnbox{border-color:rgba(251,113,133,.45)!important}
   @media(min-width:900px){.grid2{grid-template-columns:repeat(3,1fr)}.grid2.two{grid-template-columns:1fr 1fr}}
+
+  /* Live remaining panel */
+  .live-panel { background: linear-gradient(160deg, #1A1C23, #111216); border: 1px solid rgba(250,204,21,0.45); border-radius: 18px; padding: 16px; margin-bottom: 8px; }
+  .live-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .live-title { font-size: 15px; font-weight: 800; color: #FACC15; }
+  .live-remaining { font-size: 28px; font-weight: 900; color: #FFF; }
+  .live-remaining span { font-size: 14px; color: #D4D4D8; font-weight: 600; }
+  .live-bar-bg { width: 100%; height: 10px; background: #272A34; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .live-bar-fill { height: 100%; background: linear-gradient(90deg, #FACC15, #34D399); border-radius: 99px; transition: width 0.35s ease; }
+  .live-menu { display: flex; flex-direction: column; gap: 8px; }
+  .live-item { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.35); border: 1px solid #2A2D38; border-radius: 12px; padding: 10px 12px; }
+  .live-item-name { font-size: 14px; font-weight: 700; color: #FFF; }
+  .live-item-price { font-size: 16px; font-weight: 900; color: #FB7185; margin-left: 6px; }
+  .live-sell-btn { font-size: 13px; font-weight: 800; background: #FACC15; color: #000; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .live-sell-btn:disabled { background: #3A3D48; color: #888; cursor: not-allowed; }
+  .live-reset { margin-top: 10px; text-align: center; }
+  .live-reset button { font-size: 12px; color: #A1A1AA; background: transparent; border: 1px solid #333; border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+  .sold-out-banner { display: none; text-align: center; padding: 10px; background: rgba(244,63,94,0.15); color: #FDA4AF; border-radius: 10px; font-weight: 700; font-size: 14px; margin-top: 8px; }
+
 </style>
 </head>
 <body>
@@ -166,6 +185,32 @@
         </div>
       </div>
     </div>
+
+    <!-- 即時剩餘數量 + 菜單面板 -->
+    <div class="live-panel" id="live-panel">
+      <div class="live-header">
+        <div class="live-title">🍳 今日即時狀態</div>
+        <div class="live-remaining"><span id="remain-num">100</span> <span>份剩餘</span></div>
+      </div>
+      <div class="live-bar-bg"><div class="live-bar-fill" id="remain-bar" style="width:100%"></div></div>
+      <div class="live-menu">
+        <div class="live-item">
+          <div><span class="live-item-name">雙層起司蛋吐司</span><span class="live-item-price">NT$85</span></div>
+          <button class="live-sell-btn" data-item="cheese" data-price="85">賣出 1</button>
+        </div>
+        <div class="live-item">
+          <div><span class="live-item-name">花生培根蛋吐司</span><span class="live-item-price">NT$95</span></div>
+          <button class="live-sell-btn" data-item="bacon" data-price="95">賣出 1</button>
+        </div>
+        <div class="live-item">
+          <div><span class="live-item-name">韓式泡菜豬肉蛋吐司</span><span class="live-item-price">NT$110</span></div>
+          <button class="live-sell-btn" data-item="kimchi" data-price="110">賣出 1</button>
+        </div>
+      </div>
+      <div class="sold-out-banner" id="sold-out">今日已售完，明日 06:00 再開賣</div>
+      <div class="live-reset"><button id="reset-remain">重置為 100 份（示範用）</button></div>
+    </div>
+
 
     <div style="margin-top: 20px;">
       <div class="sec-head">
@@ -411,6 +456,53 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   })();
+
+  // ===== Live Remaining Quantity Panel =====
+  (function() {
+    const TOTAL = 100;
+    let remain = parseInt(localStorage.getItem('mme_remain') || TOTAL, 10);
+    if (isNaN(remain) || remain < 0) remain = TOTAL;
+    if (remain > TOTAL) remain = TOTAL;
+
+    const numEl = document.getElementById('remain-num');
+    const barEl = document.getElementById('remain-bar');
+    const soldOutEl = document.getElementById('sold-out');
+    const btns = document.querySelectorAll('.live-sell-btn');
+    const resetBtn = document.getElementById('reset-remain');
+    const limitTag = document.querySelector('.limit-tag');
+
+    function updateUI() {
+      if (numEl) numEl.textContent = remain;
+      if (barEl) barEl.style.width = Math.max(0, (remain / TOTAL) * 100) + '%';
+      btns.forEach(b => b.disabled = remain <= 0);
+      if (soldOutEl) soldOutEl.style.display = remain <= 0 ? 'block' : 'none';
+      if (limitTag) {
+        limitTag.textContent = remain > 0 ? `剩餘 ${remain} 份` : '今日售完';
+      }
+      localStorage.setItem('mme_remain', remain);
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (remain <= 0) return;
+        remain -= 1;
+        updateUI();
+        // optional: flash feedback
+        btn.textContent = '✓';
+        setTimeout(() => { btn.textContent = '賣出 1'; }, 400);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        remain = TOTAL;
+        updateUI();
+      });
+    }
+
+    updateUI();
+  })();
+
 </script>
 </body>
 </html>
