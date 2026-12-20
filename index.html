@@ -61,7 +61,7 @@
   .bar-fill { height: 100%; background: #FACC15; border-radius: 99px; }
   .timeline { border-left: 2px solid rgba(250,204,21,0.4); margin-left: 6px; padding-left: 16px; display: flex; flex-direction: column; gap: 14px; }
   .step-box { background: #0E1014; border: 1px solid #23262F; border-radius: 12px; padding: 12px; font-size: 14px; margin-bottom: 8px; }
-  .bottom-nav { position: fixed; bottom: 12px; left: 16px; right: 16px; max-width: 448px; margin: 0 auto; background: rgba(22,24,29,0.94); backdrop-filter: blur(14px); border: 1px solid #2E323D; border-radius: 18px; padding: 8px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.8); z-index: 50; }
+  .bottom-nav { position: fixed; bottom: 12px; left: 16px; right: 16px; max-width: 448px; margin: 0 auto; background: rgba(22,24,29,0.94); backdrop-filter: blur(14px); border: 1px solid #2E323D; border-radius: 18px; padding: 8px; display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.8); z-index: 50; }
   .nav-btn { text-decoration: none; color: #D4D4D8; font-size: 13px; font-weight: 700; padding: 4px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .nav-btn { transition: background .2s, color .2s; outline: none; }
   .nav-btn.active { color: #FACC15; background: rgba(250,204,21,0.16); }
@@ -116,6 +116,13 @@
   }
   section[id] { scroll-margin-top: 84px; }
   .nav-btn { gap: 4px; padding: 6px 0; }
+
+  .grid2{display:grid;gap:12px}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:rgba(250,204,21,.14);color:#FACC15;font-weight:900;font-size:13px;margin-bottom:8px}
+  .card h3{font-size:18px;margin-bottom:6px}.card p,.card li{color:#D4D4D8;font-size:15px;line-height:1.65}.card ul{padding-left:20px}
+  table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #262932;text-align:left;vertical-align:top}th{color:#FACC15}
+  .flow{display:grid;gap:8px}.flow div{background:#0E1014;border:1px solid #23262F;border-radius:12px;padding:12px;font-size:15px}.flow b{color:#FACC15}
+  .warnbox{border-color:rgba(251,113,133,.45)!important}
+  @media(min-width:900px){.grid2{grid-template-columns:repeat(3,1fr)}.grid2.two{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -146,8 +153,8 @@
         <div class="chips"><span class="chip">現做蛋吐司</span><span class="chip">雙層起司</span><span class="chip">06:00–09:00 出攤</span></div>
         <div class="kpi-grid">
           <div class="kpi-box"><div class="kpi-label">預估啟動資本</div><div class="kpi-val">10 萬</div></div>
-          <div class="kpi-box"><div class="kpi-label">預估毛利率</div><div class="kpi-val yellow">68.3%</div></div>
-          <div class="kpi-box"><div class="kpi-label">預估損益兩平</div><div class="kpi-val green">28 份</div></div>
+          <div class="kpi-box"><div class="kpi-label">預估毛利率</div><div class="kpi-val yellow">67.1%</div></div>
+          <div class="kpi-box"><div class="kpi-label">預估損益兩平</div><div class="kpi-val green">32 份</div></div>
         </div>
       </div>
     </div>
@@ -176,12 +183,49 @@
         <div class="moat-card">
           <div class="num-badge">04</div>
           <div style="font-weight:800;font-size:14px;margin-bottom:4px;">精準桃園點位</div>
-          <div style="font-size:14px;color:#D4D4D8;">預計鎖定通勤社區出口、工業區與物流園區的早班人潮，開業前先實地數人流。</div>
+          <div style="font-size:14px;color:#D4D4D8;">初期以桃園通勤族為主、工業區員工為輔；物流園區列後續拓展，開業前先實地驗證有效客流與合法停靠。</div>
         </div>
       </div>
     </div>
   </section>
-  <section id="sec-menu">
+  
+  <section id="sec-location">
+    <div class="sec-head"><div class="sec-title">🎯 客群取捨與桃園選址</div><div class="sec-desc">先驗證，再設點</div></div>
+    <div class="grid2">
+      <div class="card"><span class="pill">主要客群</span><h3>桃園通勤族</h3><p>需求：快速、價格好接受、可預訂、方便外帶、不久候。</p><ul><li>LINE 預訂、現場快速取餐</li><li>主打 NT$85–99 早餐</li><li>優先觀察 06:30–08:30</li></ul></div>
+      <div class="card"><span class="pill">次要客群</span><h3>工業區員工</h3><p>需求：吃得飽、價格合理、多人訂購方便、早班快速取餐。</p><ul><li>團體／公司團購預訂</li><li>加蛋、雙層起司等飽足型商品</li><li>評估企業合作定點</li></ul></div>
+      <div class="card"><span class="pill">後續拓展</span><h3>物流園區員工</h3><p>輪班不固定、需方便攜帶與分時段預訂。初期不列主要客群，先調查交班時段與實際需求。</p></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>三個候選區域（尚未取得設攤許可）</h3>
+<div class="flow">
+<div><b>1｜桃園車站後站 × 龜山產業園區周邊</b><br>通勤族＋工業區員工。觀察有效步行人流、通勤動線、競爭店家、合法私人土地、安全停靠與取餐。</div>
+<div><b>2｜中壢產業園區（內壢一帶）</b><br>工廠員工、早班通勤族。觀察上下班時間、早班人數、團購需求、合法合作場地。</div>
+<div><b>3｜桃園藝文特區周邊</b><br>辦公族、住宅社區通勤族。觀察平日早晨步行人流、購買習慣、競爭、停留與取餐空間。</div>
+</div></div>
+<div class="card" style="margin-top:12px"><h3>三日人流觀察（每區連續三個平日）</h3>
+<div class="flow">
+<div><b>06:00–07:00</b><br>早班與早起通勤人流</div>
+<div><b>07:00–08:00</b><br>主要通勤尖峰</div>
+<div><b>08:00–09:00</b><br>後段通勤與上班需求</div>
+</div>
+<p style="margin-top:12px"><b style="color:#FACC15">每時段分開記錄：</b>經過人數、有效客流、實際成交、每小時銷量、競爭店家與價格、租金及其他成本。不以經過人數代替購買需求。</p>
+<p style="margin-top:8px">目前不填入任何推估人流；完成實地觀察後再填入三日原始數據並比較。</p></div>
+<div class="grid2 two" style="margin-top:12px">
+      <div class="card"><h3>LINE 預訂與快速取餐</h3><div class="flow"><div><b>1 前一晚</b>　LINE 預訂、選擇取餐時段</div><div><b>2 凌晨</b>　依訂單備料與分裝標記</div><div><b>3 到點</b>　報末三碼／姓名，快速核對</div><div><b>4 取餐</b>　付款確認後拿了就走；現場客另設快速結帳動線</div></div></div>
+      <div class="card warnbox"><h3>⚠️ 合法設攤注意事項</h3><ul><li>公有地向權管機關申請；活動場地依主辦單位規定</li><li>私人土地取得所有權人或管理單位同意</li><li>確認土地使用與餐車營業方式合法</li><li>未經許可不得在道路、人行道或車站出入口設攤</li></ul></div>
+    </div>
+  </section>
+
+  <section id="sec-unsold">
+    <div class="sec-head"><div class="sec-title">♻️ 賣不完如何處理</div><div class="sec-desc">先減產，再處理</div></div>
+    <div class="grid2">
+      <div class="card"><span class="pill">預防</span><h3>分批製作，不一次做滿 100 份</h3><ul><li>以 LINE 預訂量為保底產量</li><li>現場量分批補做，08:00 後依剩餘人流收斂產量</li><li>試營運先做 30–50 份，成交穩定再往 100 份加</li></ul></div>
+      <div class="card"><span class="pill">當日處理</span><h3>08:30 後限量出清</h3><ul><li>仍在安全保溫時間內：員工餐、熟客加購優惠或套餐加購</li><li>不做長期降價，避免客人等打折</li><li>已組裝成品不隔夜、不隔日再販售</li></ul></div>
+      <div class="card warnbox"><span class="pill">食安底線</span><h3>超過時間就報廢記錄</h3><ul><li>無法確認保溫溫度或放置時間者直接丟棄</li><li>記錄品項、數量、時段與原因，隔日下修該品項產量</li><li>未開封、冷藏保存合格的原料才可依效期續用</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h3>損耗怎麼影響財務？</h3><p>目前試算未含食材耗損。若每天多做 10 份賣不完，以平均成本 NT$30.60 計，約損失 NT$306／日、NT$7,956／月（26 天），月盈餘會由 NT$111,840 降至約 NT$103,884。所以控制產量比事後出清更重要。</p></div>
+  </section>
+<section id="sec-menu">
     <div class="sec-head">
       <div><div class="sec-title">核心產品與毛利結構</div><div class="sec-desc">精簡 3 款主力＋3 款飲品，降低備料損耗</div></div>
       <div style="font-size:14px;color:#FACC15;font-weight:700;">目標日售 100 份</div>
@@ -240,19 +284,20 @@
         <div><span id="daily-qty-display" style="font-size:32px;font-weight:900;color:#FACC15;">100</span> <span style="font-size:14px;color:#D4D4D8;">份/日 (達成率 <span id="rate-display">100</span>%)</span></div>
       </div>
       <input type="range" id="qty-slider" min="10" max="100" step="5" value="100">
+      <div style="font-size:12px;color:#A1A1AA;margin-top:2px;">以三款單點銷售比例 50%／30%／20% 試算；套餐尚未計入。</div>
       <div style="display:flex;justify-content:space-between;font-size:13px;color:#A1A1AA;">
-        <span>10份</span><span style="color:#34D399;font-weight:700;">▲ 28份 (損益兩平)</span><span>100份</span>
+        <span>10份</span><span style="color:#34D399;font-weight:700;">▲ 32份 (損益兩平)</span><span>100份</span>
       </div>
-      <div id="status-banner" class="banner">完售 100 份時，預估每月盈餘約 NT$134,720（未含稅與業主薪資）</div>
+      <div id="status-banner" class="banner">每日 100 份時，預估每月盈餘 NT$111,840（未含稅與業主薪資）</div>
       <div class="fin-grid">
-        <div class="fin-box"><div style="font-size:13px;color:#D4D4D8;">預估月營收 (26天)</div><div id="monthly-rev" style="font-size:19px;font-weight:900;margin-top:4px;">NT$ 271,050</div></div>
-        <div class="fin-box"><div style="font-size:13px;color:#D4D4D8;">月貢獻毛利 (68.3%)</div><div id="monthly-gp" style="font-size:19px;font-weight:900;color:#FACC15;margin-top:4px;">NT$ 185,120</div></div>
+        <div class="fin-box"><div style="font-size:13px;color:#D4D4D8;">預估月營收（26天）</div><div id="monthly-rev" style="font-size:19px;font-weight:900;margin-top:4px;">NT$ 241,800</div></div>
+        <div class="fin-box"><div style="font-size:13px;color:#D4D4D8;">月貢獻毛利（約67.1%）</div><div id="monthly-gp" style="font-size:19px;font-weight:900;color:#FACC15;margin-top:4px;">NT$ 162,240</div></div>
       </div>
       <div class="net-box">
         <div><div style="font-size:13px;color:#D4D4D8;">每月固定營運費用</div><div style="font-size:15px;color:#FB7185;font-weight:800;margin-top:2px;">- NT$ 50,400</div></div>
-        <div style="text-align:right;"><div style="font-size:13px;font-weight:700;">預估盈餘</div><div id="monthly-net" style="font-size:26px;font-weight:900;color:#34D399;">NT$ 134,720</div></div>
+        <div style="text-align:right;"><div style="font-size:13px;font-weight:700;">預估盈餘</div><div id="monthly-net" style="font-size:26px;font-weight:900;color:#34D399;">NT$ 111,840</div></div>
       </div>
-      <div style="font-size:13px;color:#A1A1AA;margin-top:10px;">*註：以上皆為預估值。固定費用含人事4萬+租金攤費6千+水電交通4.4千，尚未計入營業稅、折舊、食材損耗與業主薪資。</div>
+      <div style="font-size:13px;color:#A1A1AA;margin-top:10px;">*試算基礎：三款單點銷售占比為50%／30%／20%，加權平均售價 NT$93、單份成本 NT$30.60、單份貢獻毛利 NT$62.40；以每月營業26天計算。套餐銷售尚未納入。固定費用 NT$50,400＝人事40,000＋場地租金3,000＋水電交通4,400＋其他營運預備3,000。未計營業稅、折舊、食材耗損及業主薪資，實際結果依營運數據調整。</div>
     </div>
   </section>
   <section id="sec-ops">
@@ -299,7 +344,8 @@
 
 <nav class="bottom-nav">
   <a href="#sec-model" class="nav-btn"><span>🚲</span><span>商業模式</span></a>
-  <a href="#sec-menu" class="nav-btn"><span>🥪</span><span>黃金菜單</span></a>
+  <a href="#sec-location" class="nav-btn"><span>📍</span><span>客群選址</span></a>
+    <a href="#sec-menu" class="nav-btn"><span>🥪</span><span>黃金菜單</span></a>
   <a href="#sec-finance" class="nav-btn"><span>📊</span><span>損益試算</span></a>
   <a href="#sec-ops" class="nav-btn"><span>⏱️</span><span>營運藍圖</span></a>
 </nav>
@@ -317,8 +363,8 @@
     const qty = parseInt(slider.value);
     qtyDisplay.textContent = qty;
     rateDisplay.textContent = qty;
-    const monthlyRev = Math.round(qty * 104.25 * 26);
-    const monthlyGp = Math.round(qty * 71.2 * 26);
+    const monthlyRev = Math.round(qty * 93 * 26);
+    const monthlyGp = Math.round(qty * 62.4 * 26);
     const monthlyNet = monthlyGp - 50400;
 
     monthlyRevEl.textContent = 'NT$ ' + monthlyRev.toLocaleString();
@@ -326,9 +372,9 @@
     monthlyNetEl.textContent = (monthlyNet >= 0 ? 'NT$ ' : '- NT$ ') + Math.abs(monthlyNet).toLocaleString();
     monthlyNetEl.style.color = monthlyNet >= 0 ? '#34D399' : '#FB7185';
 
-    if (qty < 28) {
+    if (qty < 32) {
       statusBanner.className = 'banner loss';
-      statusBanner.textContent = `低於損益兩平點（每日需約 28 份），預估每月虧損 NT$${Math.abs(monthlyNet).toLocaleString()}`;
+      statusBanner.textContent = `低於損益兩平點（每日需約 32 份），預估每月虧損 NT$${Math.abs(monthlyNet).toLocaleString()}`;
     } else if (qty < 60) {
       statusBanner.className = 'banner warn';
       statusBanner.textContent = `已超過損益兩平點，預估每月盈餘 NT$${monthlyNet.toLocaleString()}`;
