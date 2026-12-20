@@ -2,9 +2,9 @@
 
 > 現做蛋吐司 × 雙層起司｜桃園早晨快閃三輪餐車創業企劃網站
 
-[Status](https://img.shields.io/badge/status-planning-FACC15)
-[HTML](https://img.shields.io/badge/HTML-single%20file-black)
-[License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
+![Status](https://img.shields.io/badge/status-planning-FACC15)
+![HTML](https://img.shields.io/badge/HTML-single%20file-111111)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
 
 ## 專案簡介
 
