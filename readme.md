@@ -2,9 +2,9 @@
 
 > 現做蛋吐司 × 雙層起司｜桃園早晨快閃三輪餐車創業企劃網站
 
-[Status](https://img.shields.io/badge/status-企劃驗證中-FACC15)
-[HTML](https://img.shields.io/badge/HTML-單檔網站-black)
-[License](https://img.shields.io/badge/license-All%20Rights%20Reserved-lightgrey)
+[Status](https://img.shields.io/badge/status-planning-FACC15)
+[HTML](https://img.shields.io/badge/HTML-single%20file-black)
+[License](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey)
 
 ## 專案簡介
 
@@ -12,7 +12,7 @@
 
 營運模式聚焦在平日早上 **06:00–09:00** 的三小時尖峰，透過前置製作、保溫交付與 LINE 預訂快速取餐，讓通勤族不用久候、拿了就走。每日目標銷售 **100 份**。
 
-本 repo 包含企劃展示網站（`index.html`）與簡報（`morning-egg.pptx`），適合用於課堂報告、創業企劃展示與試營運前的選址驗證討論。
+本 repo 包含企劃展示網站（`index.html`）與餐車示意圖（`cart.jpg`），適合用於課堂報告、創業企劃展示與試營運前的選址驗證討論。
 
 ## 品牌定位
 
@@ -75,7 +75,6 @@
 
 - 商業模式
 - 客群取捨與桃園選址（含三日人流觀察）
-- 賣不完的處理
 - 核心產品與毛利結構
 - 互動損益試算模擬
 - 創業預算
@@ -85,16 +84,15 @@
 
 ```text
 .
-├── index.html        # 企劃展示網站（單檔，可直接開啟）
-├── morning-egg.pptx  # 企劃簡報（14 頁）
-└── README.md         # 本文件
+├── index.html  # 企劃展示網站（單檔，可直接開啟）
+├── cart.jpg    # 三輪餐車示意圖
+└── readme.md   # 本文件
 ```
 
 ## 使用方式
 
 1. 下載或 clone 本 repo
 2. 直接以瀏覽器開啟 `index.html`
-3. 簡報請以 PowerPoint 或相容軟體開啟 `morning-egg.pptx`
 
 如需部署至 GitHub Pages，將 `index.html` 放在 repo 根目錄並啟用 Pages 即可。
 
@@ -108,7 +106,7 @@
 
 ## 備註
 
-網站與簡報中的餐車照片為 AI 生成示意圖。所有財務與市場數字均為企劃階段估算，不構成投資或營運保證。
+餐車照片為 AI 生成示意圖。所有財務與市場數字均為企劃階段估算，不構成投資或營運保證。
 
 ---
 
