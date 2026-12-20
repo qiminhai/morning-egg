@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>晨蛋先生 MR. MORNING EGG｜現做蛋吐司三輪餐車</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; background: #0B0C0E; color: #F4F4F6; padding-bottom: 90px; line-height: 1.5; }
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(11,12,14,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #22242A; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .brand-box { display: flex; align-items: center; gap: 10px; }
+  .logo-badge { width: 34px; height: 34px; border-radius: 9px; background: #FACC15; color: #000; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; letter-spacing: -0.5px; }
+  .brand-title { font-size: 17px; font-weight: 900; color: #FFF; line-height: 1.1; }
+  .brand-sub { font-size: 12px; font-weight: 800; color: #FACC15; letter-spacing: 1px; }
+  .limit-tag { font-size: 13px; font-weight: 700; color: #FACC15; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.35); padding: 4px 10px; border-radius: 99px; }
+  .container { max-width: 480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 26px; }
+  .hero { background: linear-gradient(160deg, #1A1C23, #111216); border: 1px solid rgba(250,204,21,0.3); border-radius: 22px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.65); }
+  .hero-visual { position: relative; width: 100%; height: 190px; background: linear-gradient(135deg, #1E2028 0%, #121318 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(250,204,21,0.2); }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-badge-float { position: absolute; top: 10px; left: 12px; background: rgba(11,12,14,0.85); backdrop-filter: blur(6px); border: 1px solid rgba(250,204,21,0.4); color: #FACC15; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
+  .hero-body { padding: 20px; }
+  .hero h1 { font-size: 26px; font-weight: 900; line-height: 1.35; margin-bottom: 8px; color: #FFF; }
+  .hero h1 span { color: #FACC15; }
+  .hero p { font-size: 12.5px; color: #D4D4D8; margin-bottom: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi-box { background: rgba(0,0,0,0.45); border: 1px solid #272A34; border-radius: 14px; padding: 10px 6px; text-align: center; }
+  .kpi-label { font-size: 13px; color: #D4D4D8; margin-bottom: 2px; }
+  .kpi-val { font-size: 19px; font-weight: 900; color: #FFF; }
+  .kpi-val.yellow { color: #FACC15; }
+  .kpi-val.green { color: #34D399; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 12px; }
+  .sec-title { font-size: 19px; font-weight: 900; color: #FFF; }
+  .sec-desc { font-size: 14px; color: #D4D4D8; }
+  .h-scroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .h-scroll::-webkit-scrollbar { display: none; }
+  .moat-card { min-width: 220px; scroll-snap-align: start; background: #16181D; border: 1px solid #262932; border-radius: 18px; padding: 16px; flex-shrink: 0; }
+  .num-badge { width: 26px; height: 26px; border-radius: 7px; background: rgba(250,204,21,0.15); color: #FACC15; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .card { background: #16181D; border: 1px solid #262932; border-radius: 18px; padding: 15px; }
+  .menu-card { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .menu-thumb { width: 76px; height: 76px; border-radius: 14px; background: #1E2028; border: 1px solid #2E323D; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .menu-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .noimg::after { content: "🍳"; font-size: 32px; }
+  .tag-main, .tag-sub { white-space: nowrap; display: inline-block; }
+  .menu-info { flex: 1; min-width: 0; }
+  .tag-main { font-size: 12px; font-weight: 900; background: #FACC15; color: #000; padding: 2px 6px; border-radius: 5px; margin-left: 5px; }
+  .tag-sub { font-size: 12px; font-weight: 700; background: #272A34; color: #D4D4D8; padding: 2px 6px; border-radius: 5px; margin-left: 5px; }
+  .price { font-size: 24px; font-weight: 900; color: #FB7185; }
+  .combo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+  .combo-box { background: #0E1014; border: 1px solid #23262F; border-radius: 12px; padding: 10px 4px; }
+  input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; margin: 12px 0; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 26px; width: 26px; border-radius: 50%; background: #FACC15; border: 3px solid #0B0C0E; cursor: pointer; margin-top: -9px; box-shadow: 0 0 12px rgba(250,204,21,0.6); }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 8px; background: #272A34; border-radius: 99px; }
+  .banner { padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 700; text-align: center; margin: 14px 0; background: rgba(16,185,129,0.14); color: #6EE7B7; border: 1px solid rgba(16,185,129,0.3); }
+  .banner.warn { background: rgba(250,204,21,0.14); color: #FDE047; border-color: rgba(250,204,21,0.3); }
+  .banner.loss { background: rgba(244,63,94,0.14); color: #FDA4AF; border-color: rgba(244,63,94,0.3); }
+  .fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .fin-box { background: #0E1014; border: 1px solid #23262F; border-radius: 14px; padding: 12px; }
+  .net-box { background: #0B0C0E; border: 1px solid #2E323D; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .bar-bg { width: 100%; height: 7px; background: #272A34; border-radius: 99px; overflow: hidden; margin-top: 6px; margin-bottom: 12px; }
+  .bar-fill { height: 100%; background: #FACC15; border-radius: 99px; }
+  .timeline { border-left: 2px solid rgba(250,204,21,0.4); margin-left: 6px; padding-left: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .step-box { background: #0E1014; border: 1px solid #23262F; border-radius: 12px; padding: 12px; font-size: 14px; margin-bottom: 8px; }
+  .bottom-nav { position: fixed; bottom: 12px; left: 16px; right: 16px; max-width: 448px; margin: 0 auto; background: rgba(22,24,29,0.94); backdrop-filter: blur(14px); border: 1px solid #2E323D; border-radius: 18px; padding: 8px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.8); z-index: 50; }
+  .nav-btn { text-decoration: none; color: #D4D4D8; font-size: 13px; font-weight: 700; padding: 4px 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .nav-btn.active, .nav-btn:hover { color: #FACC15; background: rgba(250,204,21,0.12); }
+
+  /* readability + impact overrides */
+  .container { max-width: 520px; }
+  .hero h1 { font-size: 30px; line-height: 1.25; letter-spacing: -0.5px; }
+  .hero h1 span { display: block; font-size: 22px; margin-top: 6px; }
+  .hero-body p { font-size: 16px; line-height: 1.65; color: #E5E7EB; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+  .chip { font-size: 14px; font-weight: 800; color: #FACC15; background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.4); padding: 6px 12px; border-radius: 99px; }
+  .kpi-val { font-size: 26px; }
+  .kpi-label { font-size: 13px; }
+  .sec-title { font-size: 22px; }
+  .moat-card { width: 78%; min-width: 250px; max-width: 300px; }
+  .moat-card div { white-space: normal; }
+  .price { font-size: 24px; line-height: 1.1; white-space: nowrap; }
+  .menu-card { padding: 14px; gap: 10px; }
+  .menu-thumb { width: 80px !important; height: 80px !important; }
+  .menu-thumb svg { width: 100%; height: 100%; }
+  .tag-main, .tag-sub { font-size: 13px; padding: 3px 8px; }
+  .combo-box div:first-child { font-size: 12px !important; white-space: nowrap; }
+  .combo-box { padding: 10px 2px; }
+  .combo-box div:last-child { font-size: 24px !important; }
+  #daily-qty-display { font-size: 44px !important; }
+  .banner { font-size: 15px; line-height: 1.5; }
+  .bottom-nav .nav-btn { font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-box">
+    <div style="background:#FACC15;color:#000;font-weight:900;font-size:15px;padding:5px 8px;border-radius:8px;letter-spacing:0.5px;">晨蛋</div>
+    <div>
+      <div class="brand-title">晨蛋先生</div>
+      <div class="brand-sub">MR. MORNING EGG</div>
+    </div>
+  </div>
+  <div class="limit-tag">每日限量 100 份</div>
+</header>
+
+<main class="container">
+  <section id="sec-model">
+    <div class="hero">
+      <!-- 特色三輪餐車視覺區（若上傳 cart.jpg 會自動顯示實圖，否則顯示客製黑黃餐車插畫） -->
+      <div class="hero-visual" style="height:215px;">
+  <svg viewBox="0 0 400 215" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d26"/><stop offset="1" stop-color="#3a2f1a"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FACC15" stop-opacity=".55"/><stop offset="1" stop-color="#FACC15" stop-opacity="0"/></radialGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2c34"/><stop offset="1" stop-color="#15161a"/></linearGradient></defs>
+<rect width="400" height="215" fill="url(#sk)"/><circle cx="318" cy="120" r="95" fill="url(#sun)"/><circle cx="318" cy="120" r="30" fill="#FACC15" opacity=".35"/>
+<g fill="#14151a"><rect x="14" y="88" width="34" height="80"/><rect x="52" y="70" width="28" height="98"/><rect x="84" y="96" width="40" height="72"/><rect x="330" y="82" width="30" height="86"/><rect x="364" y="100" width="36" height="68"/></g>
+<g fill="#FACC15" opacity=".5"><rect x="20" y="98" width="4" height="5"/><rect x="30" y="112" width="4" height="5"/><rect x="58" y="82" width="4" height="5"/><rect x="66" y="96" width="4" height="5"/><rect x="336" y="94" width="4" height="5"/><rect x="372" y="112" width="4" height="5"/></g>
+<rect y="168" width="400" height="47" fill="url(#gd)"/><rect y="168" width="400" height="2" fill="#FACC15" opacity=".25"/>
+<ellipse cx="200" cy="188" rx="130" ry="9" fill="#000" opacity=".35"/>
+<g transform="translate(0,-6)"><path d="M118 52 Q200 30 282 52 L292 76 L108 76Z" fill="#FACC15"/>
+<g fill="#111216"><path d="M138 49 L158 76 L146 76 L126 51Z"/><path d="M178 44 L194 76 L182 76 L166 45Z"/><path d="M218 44 L218 76 L206 76 L206 44Z" opacity="0"/><path d="M222 44 L218 76 L230 76 L234 45Z"/><path d="M262 49 L254 76 L266 76 L274 51Z"/></g>
+<path d="M108 76 Q118 88 128 76 Q138 88 148 76 Q158 88 168 76 Q178 88 188 76 Q198 88 208 76 Q218 88 228 76 Q238 88 248 76 Q258 88 268 76 Q278 88 288 76 L292 76Z" fill="#E0B410"/>
+<rect x="124" y="76" width="5" height="62" fill="#4b4e59"/><rect x="271" y="76" width="5" height="62" fill="#4b4e59"/>
+<rect x="150" y="82" width="100" height="22" rx="5" fill="#111216" stroke="#FACC15" stroke-width="1.5"/><text x="200" y="98" text-anchor="middle" font-size="14" font-weight="900" fill="#FACC15" font-family="Noto Sans TC,sans-serif">晨蛋先生</text>
+<rect x="104" y="136" width="192" height="12" rx="4" fill="#d9dbe2"/>
+<g><rect x="168" y="126" width="64" height="10" rx="5" fill="#EBC27E"/><rect x="170" y="116" width="60" height="10" rx="3" fill="#FACC15"/><rect x="168" y="106" width="64" height="10" rx="5" fill="#EBC27E"/></g>
+
+<rect x="110" y="148" width="180" height="40" rx="6" fill="#1d1f27" stroke="#FACC15" stroke-width="2"/>
+<rect x="122" y="153" width="156" height="4" rx="2" fill="#FACC15" opacity=".85"/><text x="200" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#e5e7eb" font-family="Noto Sans TC,sans-serif">現做蛋吐司 × 雙層起司</text>
+<g stroke="#9ca3af" stroke-width="2"><circle cx="138" cy="190" r="19" fill="#111216" stroke-width="5" stroke="#3b3e48"/><circle cx="262" cy="190" r="19" fill="#111216" stroke-width="5" stroke="#3b3e48"/><circle cx="200" cy="190" r="19" fill="#111216" stroke-width="5" stroke="#3b3e48"/>
+<path d="M138 175V205M123 190H153M200 175V205M185 190H215M262 175V205M247 190H277" stroke="#6b7280" stroke-width="1.5"/></g></g></svg>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top, #111216 6%, transparent 65%);"></div>
+  <div class="hero-badge-float">現做蛋吐司 × 雙色起司</div>
+</div>
+
+      <div class="hero-body">
+        <h1>現做蛋吐司 × 雙層起司<br><span>桃園早晨快閃三輪餐車</span></h1>
+        <p>預計每日 06:00–09:00 在桃園通勤點位出攤。餐點前置完成並保溫，現場收款即拿，一份吃得飽。</p>
+        <div class="chips"><span class="chip">現做蛋吐司</span><span class="chip">雙層起司</span><span class="chip">06:00–09:00 出攤</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-box"><div class="kpi-label">預估啟動資本</div><div class="kpi-val">10 萬</div></div>
+          <div class="kpi-box"><div class="kpi-label">預估毛利率</div><div class="kpi-val yellow">68.3%</div></div>
+          <div class="kpi-box"><div class="kpi-label">預估損益兩平</div><div class="kpi-val green">28 份</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <div class="sec-head">
+        <div class="sec-title" style="font-size:17px;">四個經營優勢</div>
+        <div class="sec-desc">左右滑動查看 →</div>
+      </div>
+      <div class="h-scroll">
+        <div class="moat-card">
+          <div class="num-badge">01</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:4px;">極低固定成本</div>
+          <div style="font-size:14px;color:#D4D4D8;">免店面押金與裝潢。場地租金預估每月 NT$3,000，實際金額依點位與租約確認。</div>
+        </div>
+        <div class="moat-card">
+          <div class="num-badge">02</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:4px;">快速交付</div>
+          <div style="font-size:14px;color:#D4D4D8;">前置完成並保溫，現場只需收款與交付，目標是讓上班族短時間內拿了就走。</div>
+        </div>
+        <div class="moat-card">
+          <div class="num-badge">03</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:4px;">好拍的切面</div>
+          <div style="font-size:14px;color:#D4D4D8;">現煎蛋加雙層起司，吐司與內餡層次分明，切面好看，適合拍照分享；主打份量與食材，不打低價。</div>
+        </div>
+        <div class="moat-card">
+          <div class="num-badge">04</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:4px;">精準桃園點位</div>
+          <div style="font-size:14px;color:#D4D4D8;">預計鎖定通勤社區出口、工業區與物流園區的早班人潮，開業前先實地數人流。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="sec-menu">
+    <div class="sec-head">
+      <div><div class="sec-title">核心產品與毛利結構</div><div class="sec-desc">精簡 3 款主力＋3 款飲品，降低備料損耗</div></div>
+      <div style="font-size:14px;color:#FACC15;font-weight:700;">目標日售 100 份</div>
+    </div>
+
+    <!-- 品項 1（附專屬起司蛋吐司插圖，若上傳 item1.jpg 會自動切換實圖） -->
+    <div class="card menu-card">
+      <div class="menu-thumb" style="width:84px;height:84px;"><svg viewBox="0 0 84 84" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e38"/><stop offset="1" stop-color="#15161a"/></linearGradient></defs><rect width="84" height="84" fill="url(#bgi)"/><ellipse cx="42" cy="73" rx="30" ry="4" fill="#000" opacity=".4"/><rect x="12" y="62" width="60" height="10" rx="5" fill="#C98A3B"/><rect x="14" y="62" width="56" height="7" rx="3" fill="#EBC27E"/><rect x="14" y="40" width="56" height="20" rx="3" fill="#FFF6C2"/><rect x="18" y="43" width="48" height="14" rx="3" fill="#FACC15"/><path d="M22 47 H62" stroke="#FFE680" stroke-width="2" stroke-linecap="round"/><path d="M12 28 H72 V34 Q68 34 67 40 Q66 45 62 40 Q60 34 54 34 H40 Q36 34 35 41 Q34 46 31 41 Q30 34 24 34 H12Z" fill="#F59E0B"/><path d="M12 58 H72 V61 H58 Q56 66 54 61 H28 Q26 67 23 61 H12Z" fill="#FDE047"/><path d="M12 24 Q12 12 28 12 H56 Q72 12 72 24 V28 H12Z" fill="#C98A3B"/><path d="M15 24 Q15 15 29 15 H55 Q69 15 69 24 V27 H15Z" fill="#EBC27E"/></svg></div>
+      <div class="menu-info">
+        <div style="font-weight:800;font-size:17px;">雙層起司蛋吐司<span class="tag-main">主力 50%</span></div>
+        <div style="font-size:14px;color:#D4D4D8;margin-top:2px;">現煎蛋 × 雙層切達莫札瑞拉，吐司清楚可見</div>
+        <div style="font-size:13px;color:#A1A1AA;margin-top:3px;">預估成本 $28 ｜ 毛利 <strong style="color:#34D399;">$57 (67%)</strong></div>
+      </div>
+      <div style="text-align:right;"><div style="font-size:12px;color:#D4D4D8;">單點</div><div class="price">NT$85</div></div>
+    </div>
+
+    <!-- 品項 2（附專屬花生培根插圖） -->
+    <div class="card menu-card">
+      <div class="menu-thumb" style="width:84px;height:84px;"><svg viewBox="0 0 84 84" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e38"/><stop offset="1" stop-color="#15161a"/></linearGradient></defs><rect width="84" height="84" fill="url(#bgi)"/><ellipse cx="42" cy="73" rx="30" ry="4" fill="#000" opacity=".4"/><rect x="12" y="62" width="60" height="10" rx="5" fill="#C98A3B"/><rect x="14" y="62" width="56" height="7" rx="3" fill="#EBC27E"/><rect x="14" y="43" width="56" height="17" rx="3" fill="#FFF6C2"/><rect x="18" y="45" width="48" height="12" rx="3" fill="#FACC15"/><rect x="12" y="36" width="60" height="5" fill="#A8703B"/><g fill="#6B4423"><circle cx="20" cy="38" r="1.6"/><circle cx="30" cy="39" r="1.6"/><circle cx="41" cy="38" r="1.6"/><circle cx="52" cy="39" r="1.6"/><circle cx="63" cy="38" r="1.6"/></g><path d="M12 29 Q22 24 32 29 T52 29 T72 29 V36 Q62 41 52 36 T32 36 T12 36Z" fill="#B91C1C"/><path d="M12 31 Q22 27 32 31 T52 31 T72 31" stroke="#FCA5A5" stroke-width="2" fill="none"/><path d="M12 24 Q12 12 28 12 H56 Q72 12 72 24 V28 H12Z" fill="#C98A3B"/><path d="M15 24 Q15 15 29 15 H55 Q69 15 69 24 V27 H15Z" fill="#EBC27E"/></svg></div>
+      <div class="menu-info">
+        <div style="font-weight:800;font-size:17px;">花生培根蛋吐司<span class="tag-sub">佔比 30%</span></div>
+        <div style="font-size:14px;color:#D4D4D8;margin-top:2px;">顆粒花生醬 × 厚切培根 × 適中厚度蛋</div>
+        <div style="font-size:13px;color:#A1A1AA;margin-top:3px;">預估成本 $30 ｜ 毛利 <strong style="color:#34D399;">$65 (68%)</strong></div>
+      </div>
+      <div style="text-align:right;"><div style="font-size:12px;color:#D4D4D8;">單點</div><div class="price">NT$95</div></div>
+    </div>
+
+    <!-- 品項 3（附專屬泡菜豬肉插圖） -->
+    <div class="card menu-card">
+      <div class="menu-thumb" style="width:84px;height:84px;"><svg viewBox="0 0 84 84" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e38"/><stop offset="1" stop-color="#15161a"/></linearGradient></defs><rect width="84" height="84" fill="url(#bgi)"/><ellipse cx="42" cy="73" rx="30" ry="4" fill="#000" opacity=".4"/><rect x="12" y="62" width="60" height="10" rx="5" fill="#C98A3B"/><rect x="14" y="62" width="56" height="7" rx="3" fill="#EBC27E"/><rect x="14" y="45" width="56" height="13" rx="3" fill="#FFF6C2"/><rect x="18" y="46" width="48" height="10" rx="3" fill="#FACC15"/><path d="M12 58 H72 V61 H56 Q54 65 52 61 H12Z" fill="#FDE047"/><rect x="12" y="36" width="60" height="7" rx="2" fill="#7C3A1E"/><rect x="14" y="37" width="56" height="2" fill="#A5522B"/><path d="M12 28 H72 V36 Q64 40 56 36 T40 36 T24 36 T12 36Z" fill="#DC2626"/><g fill="#FCA5A5"><circle cx="22" cy="31" r="1.5"/><circle cx="36" cy="33" r="1.5"/><circle cx="50" cy="31" r="1.5"/><circle cx="62" cy="33" r="1.5"/></g><path d="M12 24 Q12 12 28 12 H56 Q72 12 72 24 V28 H12Z" fill="#C98A3B"/><path d="M15 24 Q15 15 29 15 H55 Q69 15 69 24 V27 H15Z" fill="#EBC27E"/></svg></div>
+      <div class="menu-info">
+        <div style="font-weight:800;font-size:17px;">韓式泡菜豬肉蛋吐司<span class="tag-sub">佔比 20%</span></div>
+        <div style="font-size:14px;color:#D4D4D8;margin-top:2px;">爽脆韓式泡菜 × 醬燒豬肉 × 起司</div>
+        <div style="font-size:13px;color:#A1A1AA;margin-top:3px;">預估成本 $38 ｜ 毛利 <strong style="color:#34D399;">$72 (65%)</strong></div>
+      </div>
+      <div style="text-align:right;"><div style="font-size:12px;color:#D4D4D8;">單點</div><div class="price">NT$110</div></div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:800;color:#FACC15;">💡 套餐組合（提升客單價策略）</div>
+      <div class="combo-grid">
+        <div class="combo-box"><div style="font-size:13px;font-weight:700;">A 餐｜起司+紅茶</div><div style="color:#FB7185;font-weight:900;font-size:20px;margin-top:2px;">$99</div></div>
+        <div class="combo-box"><div style="font-size:13px;font-weight:700;">B 餐｜培根+奶茶</div><div style="color:#FB7185;font-weight:900;font-size:20px;margin-top:2px;">$119</div></div>
+        <div class="combo-box"><div style="font-size:13px;font-weight:700;">C 餐｜泡菜+紅茶</div><div style="color:#FB7185;font-weight:900;font-size:20px;margin-top:2px;">$125</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-finance">
+    <div class="sec-head">
+      <div><div class="sec-title">互動損益試算模擬</div><div class="sec-desc">左右拖曳滑桿調整「每日銷量」，即時檢視獲利</div></div>
+    </div>
+    <div class="card" style="border-top: 3px solid #FACC15;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <span style="font-size:15px;font-weight:700;">每日預估銷量</span>
+        <div><span id="daily-qty-display" style="font-size:32px;font-weight:900;color:#FACC15;">100</span> <span style="font-size:14px;color:#D4D4D8;">份/日 (達成率 <span id="rate-display">100</span>%)</span></div>
+      </div>
+      <input type="range" id="qty-slider" min="10" max="100" step="5" value="100">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#A1A1AA;">
+        <span>10份</span><span style="color:#34D399;font-weight:700;">▲ 28份 (損益兩平)</span><span>100份</span>
+      </div>
+      <div id="status-banner" class="banner">完售 100 份時，預估每月盈餘約 NT$134,720（未含稅與業主薪資）</div>
+      <div class="fin-grid">
+        <div class="fin-box"><div style="font-size:13px;color:#D4D4D8;">預估月營收 (26天)</div><div id="monthly-rev" style="font-size:19px;font-weight:900;margin-top:4px;">NT$ 271,050</div></div>
+        <div class="fin-box"><div style="font-size:13px;color:#D4D4D8;">月貢獻毛利 (68.3%)</div><div id="monthly-gp" style="font-size:19px;font-weight:900;color:#FACC15;margin-top:4px;">NT$ 185,120</div></div>
+      </div>
+      <div class="net-box">
+        <div><div style="font-size:13px;color:#D4D4D8;">每月固定營運費用</div><div style="font-size:15px;color:#FB7185;font-weight:800;margin-top:2px;">- NT$ 50,400</div></div>
+        <div style="text-align:right;"><div style="font-size:13px;font-weight:700;">預估盈餘</div><div id="monthly-net" style="font-size:26px;font-weight:900;color:#34D399;">NT$ 134,720</div></div>
+      </div>
+      <div style="font-size:13px;color:#A1A1AA;margin-top:10px;">*註：以上皆為預估值。固定費用含人事4萬+租金攤費6千+水電交通4.4千，尚未計入營業稅、折舊、食材損耗與業主薪資。</div>
+    </div>
+  </section>
+  <section id="sec-ops">
+    <div class="card" style="margin-bottom: 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-size:17px;font-weight:900;">自有資本啟動預算（預估）</span>
+        <span style="font-size:17px;font-weight:900;color:#FACC15;">NT$100,000</span>
+      </div>
+      <div style="font-size:14px;">
+        <div style="display:flex;justify-content:space-between;"><span>三輪腳踏車與客製改裝</span><strong>$45,000 (45%)</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:45%;"></div></div>
+        <div style="display:flex;justify-content:space-between;"><span>恆溫保溫櫃與冷藏設備</span><strong>$20,000 (20%)</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:20%;"></div></div>
+        <div style="display:flex;justify-content:space-between;"><span>預備金與雜支緩衝</span><strong>$15,000 (15%)</strong></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:15%;background:#34D399;"></div></div>
+        <div style="display:flex;justify-content:space-between;"><span>招牌包材 ($1萬) + 食材首批 ($1萬)</span><strong>$20,000 (20%)</strong></div>
+        <div class="bar-bg" style="margin-bottom:0;"><div class="bar-fill" style="width:20%;background:#D4D4D8;"></div></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div><div class="sec-title">營運節奏與開業行動計畫</div><div class="sec-desc">嚴格控管食安溫控與出餐節奏</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom: 14px;">
+      <div style="font-size:14px;font-weight:800;color:#FACC15;margin-bottom:12px;">⏱️ 每日黃金時間軸</div>
+      <div class="timeline" style="font-size:14px;">
+        <div><strong>前一晚｜採購與分裝</strong><div style="color:#D4D4D8;">食材清洗、調味分裝，統計 LINE 社群隔日預訂單。</div></div>
+        <div><strong style="color:#FACC15;">04:00 – 05:30｜合規場地製作（雙人協作）</strong><div style="color:#D4D4D8;">煎製蛋片（厚度以能清楚看見吐司為準）與組裝，立即進入 65°C 以上透氣保溫箱。</div></div>
+        <div><strong>05:30 – 06:00｜裝車定位</strong><div style="color:#D4D4D8;">溫控點檢、騎乘至桃園目標通勤點位完成擺設。</div></div>
+        <div><strong style="color:#34D399;">06:00 – 09:00｜尖峰快閃販售</strong><div style="color:#D4D4D8;">目標約 100 份，平均 2 分鐘內完成 1 筆交付，分批補貨維持口感。</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:800;color:#FACC15;margin-bottom:10px;">🚀 四周漸進式驗證（降低創業風險）</div>
+      <div class="step-box"><strong style="color:#FACC15;">第 1 週｜合規與選址：</strong>確認桃園販售點位路權/私人騎樓租約、食品業者登錄。</div>
+      <div class="step-box"><strong style="color:#FACC15;">第 2 週｜產品與溫控實測：</strong>試做三款蛋吐司，實測保溫 60 分鐘後的吐司口感與起司狀態，必要時調整配方或補貨頻率。</div>
+      <div class="step-box"><strong style="color:#FACC15;">第 3 週｜車體改裝與小量測試：</strong>完成三輪車視覺與包材，測試每日 30–50 份預訂交付。</div>
+      <div class="step-box" style="margin-bottom:0;"><strong style="color:#FACC15;">第 4 週｜正式試營運：</strong>追蹤回購率與尖峰等候秒數，達標後正式挑戰每日 100 份。</div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <a href="#sec-model" class="nav-btn"><span>🚲</span><span>商業模式</span></a>
+  <a href="#sec-menu" class="nav-btn"><span>🥪</span><span>黃金菜單</span></a>
+  <a href="#sec-finance" class="nav-btn active"><span>📊</span><span>損益試算</span></a>
+  <a href="#sec-ops" class="nav-btn"><span>⏱️</span><span>營運藍圖</span></a>
+</nav>
+
+<script>
+  const slider = document.getElementById('qty-slider');
+  const qtyDisplay = document.getElementById('daily-qty-display');
+  const rateDisplay = document.getElementById('rate-display');
+  const monthlyRevEl = document.getElementById('monthly-rev');
+  const monthlyGpEl = document.getElementById('monthly-gp');
+  const monthlyNetEl = document.getElementById('monthly-net');
+  const statusBanner = document.getElementById('status-banner');
+
+  function updateCalculator() {
+    const qty = parseInt(slider.value);
+    qtyDisplay.textContent = qty;
+    rateDisplay.textContent = qty;
+    const monthlyRev = Math.round(qty * 104.25 * 26);
+    const monthlyGp = Math.round(qty * 71.2 * 26);
+    const monthlyNet = monthlyGp - 50400;
+
+    monthlyRevEl.textContent = 'NT$ ' + monthlyRev.toLocaleString();
+    monthlyGpEl.textContent = 'NT$ ' + monthlyGp.toLocaleString();
+    monthlyNetEl.textContent = (monthlyNet >= 0 ? 'NT$ ' : '- NT$ ') + Math.abs(monthlyNet).toLocaleString();
+    monthlyNetEl.style.color = monthlyNet >= 0 ? '#34D399' : '#FB7185';
+
+    if (qty < 28) {
+      statusBanner.className = 'banner loss';
+      statusBanner.textContent = `低於損益兩平點（每日需約 28 份），預估每月虧損 NT$${Math.abs(monthlyNet).toLocaleString()}`;
+    } else if (qty < 60) {
+      statusBanner.className = 'banner warn';
+      statusBanner.textContent = `已超過損益兩平點，預估每月盈餘 NT$${monthlyNet.toLocaleString()}`;
+    } else {
+      statusBanner.className = 'banner';
+      statusBanner.textContent = `預估每月盈餘 NT$${monthlyNet.toLocaleString()}（未含稅與業主薪資）`;
+    }
+  }
+  slider.addEventListener('input', updateCalculator);
+  updateCalculator();
+</script>
+</body>
+</html>
